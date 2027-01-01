@@ -1,0 +1,15 @@
+# Minimal Grocy stack. Adjust volumes, ports, and TZ to your setup.
+# Image note: use linuxserver/grocy — the official grocy/grocy image no longer exists in registries.
+services:
+  grocy:
+    image: lscr.io/linuxserver/grocy:latest
+    container_name: grocy
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC  # set your timezone
+    volumes:
+      - ./config:/config  # SQLite DB lands at ./config/data/grocy.db
+    ports:
+      - "127.0.0.1:8181:80"  # LAN-only by default; expose more only behind a reverse proxy with TLS
+    restart: unless-stopped
